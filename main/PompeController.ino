@@ -1,11 +1,11 @@
 #include"PompeController.h"
 PompeControler::PompeControler(byte pin_relais): pin_relais{pin_relais}{}
-void init() const {
-      pintMode(pin_relais,OUTPUT);
+void PompeControler::init() const {
+      pinMode(pin_relais,OUTPUT);
     }
-void on() const{
+void PompeControler::on() const{
       digitalWrite(pin_relais,HIGH);
     }
-void of() const{
+void PompeControler:: of() const{
       digitalWrite(pin_relais, LOW);
     }

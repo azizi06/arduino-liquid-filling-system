@@ -1,7 +1,7 @@
 #include "Arduino.h"
 #ifndef POMPECONTROLER_H
 #define POMPECONTROLER_H
-  class PompeControler{
+class PompeControler{
     //relais ;
     public :
       const byte pin_relais;
@@ -11,6 +11,6 @@
     void of() const;
 
     
-  }
+  };
 
 #endif
