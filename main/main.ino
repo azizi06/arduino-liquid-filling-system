@@ -1,7 +1,7 @@
 #include"Globals.h"
 #include "PompeController.h"
 PompeControler pompeControler{p_RELAIS};
-LiquidCrystal lcd(8, 9, 4, 5, 6, 7);
+
 void setup(){
   lcd.begin(16,2);
   lcd.setCursor(0,0);
