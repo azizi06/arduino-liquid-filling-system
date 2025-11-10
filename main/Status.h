@@ -1,7 +1,7 @@
 #ifndef STATUS_H
 #define STATUS_H
 
-namespace state {
+
 
 // Statuts techniques (machine / processus)
 enum class MachineStatus {
@@ -57,30 +57,16 @@ inline String to_string(BottleStatus s) {
 }
 
 
-
-inline std::ostream& operator<<(std::ostream& os, MachineStatus s) {
-    return os << to_string(s);
-}
-inline std::ostream& operator<<(std::ostream& os, BottleStatus s) {
-    return os << to_string(s);
-}
 class SystemState {
     private :
-    MachineStatus d_machine = MachineStatus::Stopped;
-    BottleStatus  d_bottle  = BottleStatus::Empty;
+    MachineStatus d_machine ;
+    BottleStatus  d_bottle  ;
     public:
     SystemState();
     MachineStatus machine() const;
     BottleStatus bottle() const;
 
-
-   
-
-    std::string to_string() const {
-        return std::string("{ machine: ") + ::filling::to_string(machine)
-             + ", bottle: " + ::filling::to_string(bottle)+" }";
-    }
 };
 
-} 
+
 #endif 

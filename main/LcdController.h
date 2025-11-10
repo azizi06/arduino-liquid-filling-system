@@ -8,7 +8,7 @@ class LcdController : ComposantElectronique{
     public:
     LcdController();
     void init() const override;
-    void printState(state::SystemState ss) const;
+    void printState(const SystemState& ss) const;
 
     
     private :

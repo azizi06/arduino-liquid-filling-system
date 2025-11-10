@@ -1,3 +1,8 @@
 #include "Status.h"
-using namespace state
-SystemState::SystemState():d_machine{state::MachineStatus::Starting},d_bottel{state::BottleStatus::NotFound}{}
+SystemState::SystemState():d_machine{MachineStatus::Starting},d_bottle{BottleStatus::NotFound}{} 
+    MachineStatus SystemState::machine() const{
+      return d_machine;
+    }
+    BottleStatus SystemState::bottle() const{
+      return d_bottle;
+    }

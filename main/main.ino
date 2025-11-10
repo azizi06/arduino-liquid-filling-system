@@ -1,8 +1,10 @@
 #include"Globals.h"
 #include "PompeController.h"
 #include "LcdController.h"
-#include "Systeme.h"
-Systeme system();
+#include "MachineController.h"
+
+
+MachineController mc{};
 PompeControler pompeControler{p_RELAIS};
 LcdController lcdController{};
 
@@ -10,6 +12,7 @@ void setup(){
 
   lcdController.init();
   pompeControler.init();
+  lcdController.printState(mc.state());
 
 
 

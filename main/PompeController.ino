@@ -8,4 +8,4 @@ void PompeControler::on() const{
     }
 void PompeControler:: of() const{
       digitalWrite(pin_relais, LOW);
-    }
+}

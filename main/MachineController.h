@@ -1,0 +1,13 @@
+#ifndef MACHINECONTROLLER_H
+#define MACHINECONTROLLER_H
+#include "ComposantElectronique.h"
+#include "Status.h"
+class MachineController{
+  public :
+  MachineController();
+  SystemState state() const;
+  private:
+  SystemState d_systemState;
+
+};
+#endif
