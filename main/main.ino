@@ -1,14 +1,14 @@
 #include"Globals.h"
 #include "PompeController.h"
+#include "LcdController.h"
+#include "Systeme.h"
+Systeme system();
 PompeControler pompeControler{p_RELAIS};
+LcdController lcdController{};
 
 void setup(){
-  lcd.begin(16,2);
-  lcd.setCursor(0,0);
-  lcd.print("uha");
-  lcd.setCursor(4,2);
-  lcd.print("lazizi");
 
+  lcdController.init();
   pompeControler.init();
 
 

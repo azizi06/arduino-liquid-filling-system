@@ -1,10 +1,7 @@
 #ifndef STATUS_H
 #define STATUS_H
 
-#include <string>
-#include <iostream>
-
-namespace filling {
+namespace state {
 
 // Statuts techniques (machine / processus)
 enum class MachineStatus {
@@ -20,6 +17,7 @@ enum class MachineStatus {
 
 // Statuts des bouteilles
 enum class BottleStatus {
+    NotFound,     // Bouteille non détectée
     Empty,         // Vide
     InPosition,    // En position
     Filling,       // En cours de remplissage
@@ -31,7 +29,7 @@ enum class BottleStatus {
 
 
 
-inline std::string to_string(MachineStatus s) {
+inline String to_string(MachineStatus s) {
     switch (s) {
         case MachineStatus::Stopped:     return "Stopped";
         case MachineStatus::Idle:        return "Idle";
@@ -45,7 +43,7 @@ inline std::string to_string(MachineStatus s) {
     }
 }
 
-inline std::string to_string(BottleStatus s) {
+inline String to_string(BottleStatus s) {
     switch (s) {
         case BottleStatus::Empty:        return "Empty";
         case BottleStatus::InPosition:   return "InPosition";
@@ -66,9 +64,16 @@ inline std::ostream& operator<<(std::ostream& os, MachineStatus s) {
 inline std::ostream& operator<<(std::ostream& os, BottleStatus s) {
     return os << to_string(s);
 }
-struct SystemState {
-    MachineStatus machine = MachineStatus::Stopped;
-    BottleStatus  bottle  = BottleStatus::Empty;
+class SystemState {
+    private :
+    MachineStatus d_machine = MachineStatus::Stopped;
+    BottleStatus  d_bottle  = BottleStatus::Empty;
+    public:
+    SystemState();
+    MachineStatus machine() const;
+    BottleStatus bottle() const;
+
+
    
 
     std::string to_string() const {
