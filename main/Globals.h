@@ -1,9 +1,11 @@
 #ifndef GLOBALS_H
 #define GLOBALS_H
 // p port Port
-constexpr byte p_ULTRASONIC{3};
 constexpr byte p_LED{6};
-constexpr byte p_RELAIS=2;
+constexpr byte p_RELAIS=0;
+constexpr byte p_ultrasonic_trig{2};
+constexpr byte p_ultrasonic_echo{3};
+
 
 
 #include <LiquidCrystal.h>

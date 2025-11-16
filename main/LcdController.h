@@ -4,7 +4,7 @@
 #include "ComposantElectronique.h"
 #include "status.h"
 // status : vide ,
-class LcdController : ComposantElectronique{
+class LcdController :public ComposantElectronique{
     public:
     LcdController();
     void init() const override;

@@ -3,11 +3,11 @@
 #define POMPECONTROLER_H
 #include "ComposantElectronique.h"
 
-class PompeControler : ComposantElectronique{
+class PompeControler : public ComposantElectronique{
     //relais ;
     public :
-      const byte pin_relais;
-    PompeControler(byte pin_relais);
+      const byte d_pinRelais;
+    PompeControler(byte pinRelais);
     void init() const override;
     void on() const;
     void of() const;

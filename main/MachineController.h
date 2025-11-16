@@ -8,6 +8,6 @@ class MachineController{
   SystemState state() const;
   private:
   SystemState d_systemState;
-
+  void remplirBouteile(int volume);
 };
 #endif
