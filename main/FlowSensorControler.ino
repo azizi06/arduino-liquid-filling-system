@@ -1,5 +1,5 @@
 #include "FlowSensorControler.h"
-
+volatile unsigned long DebitSensorControler::d_nbPulse = 0;
 DebitSensorControler::DebitSensorControler(byte pin):d_pin{pin},d_totalemL{0.0},d_tempsPreceden{millis()},d_tauxFlux{0.0},d_fluxmL{0.0}
 {}
 
@@ -14,7 +14,14 @@ unsigned long DebitSensorControler::getTotalemL() const{
    return d_totalemL;
   }
   // reset the var to the initiale state
-  void DebitSensorControler::redemarrer(){}
+void DebitSensorControler::redemarrer(){
+   d_totalemL=0.0;
+   d_tempsPreceden=millis();
+   d_tauxFlux=0.0;
+   d_fluxmL=0.0;
+   
+
+  }
 
 void DebitSensorControler::CompteurDePulse(){
       d_nbPulse++;
