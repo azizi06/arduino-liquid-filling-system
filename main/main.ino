@@ -48,9 +48,16 @@ void loop (){
   Serial.print("distance : ");
   Serial.println(distance);
 
+  if(ultrasonicController.distance() >= 30){ // apres le remplissage init l'etat du systéme
+      fluxController.redemarrer();
+      totalemL=0;
+      Serial.println("redemarrer"); 
+      ledController.vertOn();
+   }
+
   //test :
    // Émission d'un signal de durée 10 microsecondes 
-   if(ultrasonicController.estPresent() && totalemL <= MAXML ){
+   if(ultrasonicController.estPresent() && totalemL <= MAXML ){ // remplissage encours
       Serial.println("la bouteille est present"); 
       ledController.rougeOn();
       pompeControler.on();
@@ -58,18 +65,13 @@ void loop (){
       
 
 
-   }else{
+   }else{  //prete pour remplissage
     Serial.println("en attente");
-    ledController.vertOn();
+    
     pompeControler.of();
    }
 
-   if(ultrasonicController.distance() >= 30){
-      fluxController.redemarrer();
-      totalemL=0;
-      Serial.println("redemarrer"); 
-      ledController.vertOn();
-   }
+
 
   delay(1000);
 }
