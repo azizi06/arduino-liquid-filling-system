@@ -11,11 +11,17 @@
 
 class MachineController{
   public :
+  static constexpr unsigned long MAXML{40};
   MachineController(byte pinRelais=p_RELAIS,byte pinUTrig=p_ultrasonic_trig,byte pinUEcho=p_ultrasonic_echo,byte pinLED=p_LED,byte pinFlux=p_debit);
   void init();
   void executer();
   SystemState state() const;
+  
   private:
+  unsigned long d_totalemL{0};
+  unsigned long d_distance{0};
+  void remplirBouteile(int volume);
+
   SystemState d_systemState;
   LcdController d_lcdController{};
   PompeControler d_pompeControler{p_RELAIS};
@@ -25,9 +31,6 @@ class MachineController{
 
   bool estPersent();
   bool estRempli();
-  static constexpr unsigned long MAXML{40};
-  unsigned long d_totalemL{0};
-  unsigned long d_distance{0};
-  void remplirBouteile(int volume);
+  void reconfigurer();
 };
 #endif

@@ -19,8 +19,7 @@ inline String to_string(EtatMachine status) {
         case EtatMachine::Remplissage:      return "Remplissage";
         case EtatMachine::Fini:              return "Fini";
         case EtatMachine::Erreur:            return "Erreur";
-        case EtatMachine::Pause:             return "Pause";
-        default:                               return "EtatInconnu";
+        default:                             return "EtatInconnu";
     }
 }
 

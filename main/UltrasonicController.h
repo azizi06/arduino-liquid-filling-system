@@ -3,19 +3,22 @@
 #include"ComposantElectronique.h"
 class UltrasonicController:public ComposantElectronique {
     public :
-    const byte d_pinTrig;
-    const byte d_pinEcho;
-    unsigned long d_distance;
- 
+    static constexpr float d_vitesseSon{0.034};
+    static constexpr byte d_delay1{5};
+    static constexpr byte d_delay2{10};
+    
     UltrasonicController(byte pinTrig,byte pinEcho);
     void init() const override;
     void update();
     unsigned long distance() const;
+
     private:
+    
+    const byte d_pinTrig;
+    const byte d_pinEcho;
+    unsigned long d_distance;
+    
     void updateDistance();
-    static constexpr float d_vitesseSon{0.034};
-    static constexpr byte d_delay1{5};
-    static constexpr byte d_delay2{10};
 
 };
 #endif

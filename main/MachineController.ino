@@ -16,10 +16,13 @@ void MachineController::init(){
   delay(1500);
 
 }
+
 void MachineController::executer(){
   d_lcdController.printState(d_systemState);
+  
   d_fluxController.update();
   d_ultrasonicController.update();
+
   d_totalemL = d_fluxController.getTotalemL();
   d_distance = d_ultrasonicController.distance();
 
@@ -28,47 +31,36 @@ void MachineController::executer(){
   Serial.print("distance : ");
   Serial.println(d_distance);
 
-  if(d_ultrasonicController.estPresent()  && d_totalemL >= MAXML){ 
-    //Après le remplissage, la bouteille est prête à être récupérée. 
-      d_systemState.setMachine(EtatMachine::Fini);
-      d_ledController.vertOn();
-      d_pompeControler.of();
-   } 
-   else if(d_ultrasonicController.estPresent() && d_totalemL <= MAXML ){ 
-      // remplissage encours
-      d_systemState.setMachine(EtatMachine::Remplissage);
-      d_ledController.rougeOn();
-      d_pompeControler.on();
-
-   }else{  
-    //Attente Bouteille  pour remplissage
-    d_systemState.setMachine(EtatMachine::AttenteBouteille);
-    d_ledController.vertOn();
-    d_pompeControler.of();
-    // re initialiser le systeme
-    d_fluxController.redemarrer();
-    d_totalemL=0;
-   }
-
-
-
    if(d_systemState.is(EtatMachine::Fini)){
-    if()
+    if(!estPersent()){
+      reconfigurer();
+      d_systemState.setMachine(EtatMachine::AttenteBouteille);
+    }
    }else if(estPersent()){
-
-
+    if(estRempli()){
+      d_systemState.setMachine(EtatMachine::Fini);
+      d_pompeControler.of();
+      d_ledController.vertOn();
+    }else{
+      d_systemState.setMachine(EtatMachine::Remplissage);
+      d_pompeControler.on();
+      d_ledController.rougeOn();
+    }
    }else{
     d_systemState.setMachine(EtatMachine::AttenteBouteille);
-    d_ledController.vertOn();
     d_pompeControler.of();
-
+    d_ledController.vertOn();
    }
 }
 bool MachineController::estPersent(){
-  return d_ultrasonicController.d_distance() <= 5;
+  return d_ultrasonicController.distance() <= 5;
 }
 bool MachineController::estRempli(){
   return d_totalemL >= MAXML;
+}
+void MachineController::reconfigurer(){
+  d_totalemL = 0;
+  d_fluxController.redemarrer();
 }
 SystemState MachineController::state() const{
   return d_systemState;
