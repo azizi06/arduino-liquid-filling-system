@@ -1,4 +1,4 @@
-#include "LedControler.h"
+#include "LedController.h"
 
 LedController::LedController(byte pinLed):d_pinLed(pinLed){
 

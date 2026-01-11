@@ -3,8 +3,8 @@
 #include "LcdController.h"
 #include "MachineController.h"
 #include "UltrasonicController.h"
-#include "LedControler.h"
-#include "FlowSensorControler.h"
+#include "LedController.h"
+#include "DebitSensorController.h"
 
 
 MachineController mc{};
@@ -12,7 +12,7 @@ PompeControler pompeControler{p_RELAIS};
 LcdController lcdController{};
 UltrasonicController ultrasonicController{p_ultrasonic_trig,p_ultrasonic_echo};
 LedController ledController{p_LED};
-DebitSensorControler fluxController {p_debit};
+DebitSensorController  fluxController {p_debit};
 
 constexpr unsigned long MAXML = 40;
 unsigned long totalemL{0};

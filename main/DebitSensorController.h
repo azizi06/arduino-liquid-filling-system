@@ -2,7 +2,7 @@
 #define DEBITSENSORCONTROLLER_H
 #include "ComposantElectronique.h"
 // ml : millismeters
-class DebitSensorControler : public ComposantElectronique{
+class DebitSensorController  : public ComposantElectronique{
   public:
   static constexpr float FACTEURDECALIBRATION{98.0}; // The calibration factor for the YF-S401 is 98 pulses per liter per minute
   const byte d_pin;
@@ -15,7 +15,7 @@ class DebitSensorControler : public ComposantElectronique{
   float d_fluxmL;    // Volume flowed in the last second (in mL)
  
 
-  DebitSensorControler(byte pin);
+  DebitSensorController (byte pin);
 
   void init() const override;
   unsigned long getTotalemL() const;

@@ -5,6 +5,7 @@
 class MachineController{
   public :
   MachineController();
+  void init();
   SystemState state() const;
   private:
   SystemState d_systemState;

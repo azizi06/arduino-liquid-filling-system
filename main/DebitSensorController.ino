@@ -1,20 +1,20 @@
-#include "FlowSensorControler.h"
-volatile unsigned long DebitSensorControler::d_nbPulse = 0;
-DebitSensorControler::DebitSensorControler(byte pin):d_pin{pin},d_totalemL{0.0},d_tempsPreceden{millis()},d_tauxFlux{0.0},d_fluxmL{0.0}
+#include "DebitSensorController.h"
+volatile unsigned long DebitSensorController ::d_nbPulse = 0;
+DebitSensorController ::DebitSensorController (byte pin):d_pin{pin},d_totalemL{0.0},d_tempsPreceden{millis()},d_tauxFlux{0.0},d_fluxmL{0.0}
 {}
 
 
-void DebitSensorControler::init() const{
+void DebitSensorController ::init() const{
      pinMode(d_pin, INPUT_PULLUP);
      //d_tempsPreceden = millis();
      attachInterrupt(digitalPinToInterrupt(d_pin), CompteurDePulse, FALLING);
 
   }
-unsigned long DebitSensorControler::getTotalemL() const{
+unsigned long DebitSensorController ::getTotalemL() const{
    return d_totalemL;
   }
   // reset the var to the initiale state
-void DebitSensorControler::redemarrer(){
+void DebitSensorController ::redemarrer(){
    d_totalemL=0.0;
    d_tempsPreceden=millis();
    d_tauxFlux=0.0;
@@ -23,11 +23,11 @@ void DebitSensorControler::redemarrer(){
 
   }
 
-void DebitSensorControler::CompteurDePulse(){
+void DebitSensorController ::CompteurDePulse(){
       d_nbPulse++;
    }
 
-void DebitSensorControler::update(){
+void DebitSensorController ::update(){
       if(estTempsDemajPluse()){
          detachInterrupt(digitalPinToInterrupt(d_pin));
 
@@ -43,6 +43,6 @@ void DebitSensorControler::update(){
   }
 
 
-bool DebitSensorControler::estTempsDemajPluse(){
+bool DebitSensorController ::estTempsDemajPluse(){
       return (millis() - d_tempsPreceden) > 1000;
 }
