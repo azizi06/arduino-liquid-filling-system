@@ -1,6 +1,5 @@
 #ifndef ETATMACHINE_H
 #define ETATMACHINE_H
-#include<string>//EtatMachine
 
 // Statuts techniques de la machine / du processus
 enum class EtatMachine {
@@ -13,7 +12,7 @@ enum class EtatMachine {
 };
 
 // Conversion de l’état en texte lisible
-inline std::string to_string(EtatMachine status) {
+inline String to_string(EtatMachine status) {
     switch (status) {
         case EtatMachine::Demarrage:        return "Demarrage";
         case EtatMachine::AttenteBouteille: return "AttenteBouteille";
@@ -31,6 +30,7 @@ class SystemState {
     private :
     EtatMachine d_machine ;
     public:
+    SystemState();
     void setMachine(EtatMachine etat);
     bool is(EtatMachine status) const;
     EtatMachine machine() const;

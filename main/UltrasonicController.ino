@@ -11,9 +11,6 @@ void UltrasonicController::init() const{
 unsigned long  UltrasonicController::distance()const {
   return d_distance;
 }
-bool UltrasonicController::estPresent() const{
-  return  distance() <= d_critaire;
-}
 void UltrasonicController::update(){
   updateDistance();
 }

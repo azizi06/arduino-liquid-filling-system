@@ -2,8 +2,7 @@
 #define LCDCONTROLLER_H
 #include"LiquidCrystal.h"
 #include "ComposantElectronique.h"
-#include "status.h"
-// status : vide ,
+#include "EtatMachine.h"
 class LcdController :public ComposantElectronique{
     public:
     LcdController();

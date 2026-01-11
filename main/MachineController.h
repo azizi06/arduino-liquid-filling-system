@@ -23,6 +23,8 @@ class MachineController{
   LedController d_ledController{p_LED};
   DebitSensorController  d_fluxController {p_debit};
 
+  bool estPersent();
+  bool estRempli();
   static constexpr unsigned long MAXML{40};
   unsigned long d_totalemL{0};
   unsigned long d_distance{0};
