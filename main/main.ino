@@ -7,7 +7,7 @@
 #include "DebitSensorController.h"
 
 
-MachineController mc{};
+/* MachineController mc{};
 PompeControler pompeControler{p_RELAIS};
 LcdController lcdController{};
 UltrasonicController ultrasonicController{p_ultrasonic_trig,p_ultrasonic_echo};
@@ -73,5 +73,14 @@ void loop (){
 
 
 
+  delay(1000);
+} */
+
+MachineController mc{};
+void setup(){
+  mc.init();
+}
+void loop(){
+  mc.executer();
   delay(1000);
 }

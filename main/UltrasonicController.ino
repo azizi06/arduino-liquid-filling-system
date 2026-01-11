@@ -18,13 +18,13 @@ void UltrasonicController::update(){
   updateDistance();
 }
 void UltrasonicController::updateDistance(){
-    digitalWrite(ultrasonicController.d_pinTrig, LOW); 
+    digitalWrite(d_pinTrig, LOW); 
    delayMicroseconds(d_delay1); 
-   digitalWrite(ultrasonicController.d_pinTrig, HIGH); 
+   digitalWrite(d_pinTrig, HIGH); 
    delayMicroseconds(d_delay2); 
-   digitalWrite(ultrasonicController.d_pinTrig, LOW); 
+   digitalWrite(d_pinTrig, LOW); 
    // Écoute de l'écho 
-   float duree = pulseIn(ultrasonicController.d_pinEcho, HIGH); 
+   float duree = pulseIn(d_pinEcho, HIGH); 
    // Calcul de la distance 
    unsigned long distance = duree*d_vitesseSon/2;
     d_distance = distance;
