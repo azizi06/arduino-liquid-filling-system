@@ -18,6 +18,7 @@ void MachineController::init(){
 }
 
 void MachineController::executer(){
+  d_lcdController.clear();
   d_lcdController.printState(d_systemState);
   
   d_fluxController.update();
@@ -33,7 +34,6 @@ void MachineController::executer(){
 
    if(d_systemState.is(EtatMachine::Fini)){
     if(!estPersent()){
-      reconfigurer();
       d_systemState.setMachine(EtatMachine::AttenteBouteille);
     }
    }else if(estPersent()){
@@ -45,8 +45,11 @@ void MachineController::executer(){
       d_systemState.setMachine(EtatMachine::Remplissage);
       d_pompeControler.on();
       d_ledController.rougeOn();
+      String msg ="volume : "+String(d_totalemL)+" ml";
+      d_lcdController.printMsg(msg);
     }
    }else{
+    reconfigurer();
     d_systemState.setMachine(EtatMachine::AttenteBouteille);
     d_pompeControler.of();
     d_ledController.vertOn();

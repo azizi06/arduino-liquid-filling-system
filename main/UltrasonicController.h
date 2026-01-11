@@ -4,8 +4,8 @@
 class UltrasonicController:public ComposantElectronique {
     public :
     static constexpr float d_vitesseSon{0.034};
-    static constexpr byte d_delay1{5};
-    static constexpr byte d_delay2{10};
+    static constexpr byte d_delay1{250};
+    static constexpr byte d_delay2{0};
     
     UltrasonicController(byte pinTrig,byte pinEcho);
     void init() const override;

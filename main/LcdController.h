@@ -6,10 +6,11 @@
 class LcdController :public ComposantElectronique{
     public:
     LcdController();
+    void clear();
     void init() const override;
-    void printState(const SystemState& ss) const;
-
-    
+    void printState(const SystemState& ss);
+    void printMsg(const String &msg);
+     
     private :
     LiquidCrystal d_lcd ;
  
