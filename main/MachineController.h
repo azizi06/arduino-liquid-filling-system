@@ -11,7 +11,7 @@
 
 class MachineController{
   public :
-  static constexpr unsigned long MAXML{40};
+  static  unsigned int MAXML;
   MachineController(byte pinRelais=p_RELAIS,byte pinUTrig=p_ultrasonic_trig,byte pinUEcho=p_ultrasonic_echo,byte pinLED=p_LED,byte pinFlux=p_debit);
   void init();
   void executer();
@@ -20,7 +20,7 @@ class MachineController{
   private:
   unsigned long d_totalemL{0};
   unsigned long d_distance{0};
-  void remplirBouteile(int volume);
+
 
   SystemState d_systemState;
   LcdController d_lcdController{};
@@ -28,9 +28,10 @@ class MachineController{
   UltrasonicController d_ultrasonicController{p_ultrasonic_trig,p_ultrasonic_echo};
   LedController d_ledController{p_LED};
   DebitSensorController  d_fluxController {p_debit};
-
+  void modifierMAXML();
   bool estPersent();
   bool estRempli();
   void reconfigurer();
+  LcdBtn lireBtn();
 };
 #endif

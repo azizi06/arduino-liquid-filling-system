@@ -16,12 +16,6 @@ constexpr byte p_debit{3};
 constexpr byte c_lcd_key     = 0;
 constexpr byte c_adc_key_in  = 0;
 
-// Constantes
-#define btnRIGHT  0
-#define btnUP     1
-#define btnDOWN   2
-#define btnLEFT   3
-#define btnSELECT 4
-#define btnNONE   5
+
 
 #endif
